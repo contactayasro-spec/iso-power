@@ -12,8 +12,8 @@ const card=p=>`<div class="card">${p.t?`<span class="bd ${p.t=='Populaire'?'pop'
 const menu=()=>{$('#menu').innerHTML='<li><a href="/boutique">Tout le catalogue</a></li>'+C.map((c,i)=>`<li class="hs"><a href="${catUrl(i)}">${c[0]}</a><div class="dd"><a class="mo" href="${catUrl(i)}">Voir toute la catégorie</a>${c[1].map((s,j)=>`<a href="${catUrl(i,j)}">${s}</a>`).join('')}</div></li>`).join('')};
 const R={
 home(){const nw=P.filter(p=>p.nw),pp=P.filter(p=>p.pop);
-return `<div class="w"><div class="hero"><div><small>Industrial Solutions</small><h1>Votre boutique de matériel électrique et pneumatique industriel</h1><p>Automatisme, départ moteur, distribution d’énergie, câbles et composants pneumatiques, livrés partout en Algérie.</p><a class="btn" href="/boutique">Explorer le catalogue</a><a class="btn ol" href="/devis">Demander un devis</a></div><video autoplay muted loop playsinline poster="/assets/poster-blue.jpg"><source src="/assets/intro-blue.mp4" type="video/mp4"></video></div>
-<div class="perks"><div class="pk"><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><div><b>Livraison en Algérie</b><span>Expédition rapide</span></div></div><div class="pk"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg><div><b>Paiement à la livraison</b><span>Simple et sécurisé</span></div></div><div class="pk"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><div><b>Produits d’origine</b><span>Marques garanties</span></div></div><div class="pk"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><div><b>Assistance technique</b><span>0549 51 29 88</span></div></div></div>
+return `<div class="hero"><div class="w hg"><div><small>Industrial Solutions</small><h1>Votre boutique de matériel électrique et pneumatique industriel</h1><p>Automatisme, départ moteur, distribution d’énergie, câbles et composants pneumatiques, livrés partout en Algérie.</p><a class="btn" href="/boutique">Explorer le catalogue</a><a class="btn ol" href="/devis">Demander un devis</a></div><video autoplay muted loop playsinline poster="/assets/poster-blue.jpg"><source src="/assets/intro-blue.mp4" type="video/mp4"></video></div></div>
+<div class="w"><div class="perks"><div class="pk"><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><div><b>Livraison en Algérie</b><span>Expédition rapide</span></div></div><div class="pk"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg><div><b>Paiement à la livraison</b><span>Simple et sécurisé</span></div></div><div class="pk"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><div><b>Produits d’origine</b><span>Marques garanties</span></div></div><div class="pk"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><div><b>Assistance technique</b><span>0549 51 29 88</span></div></div></div>
 <div class="sec"><div class="sh"><h2>Nos catégories</h2><a href="/boutique">Tout le catalogue</a></div><div class="cats">${C.map((c,i)=>`<a class="cc" href="${catUrl(i)}"><h3>${c[0]}</h3><p>${c[1].join(', ')}</p></a>`).join('')}</div></div>
 <div class="sec"><div class="sh"><h2>Nouveautés</h2><a href="/boutique">Voir tout</a></div><div class="grid">${nw.map(card).join('')}</div></div>
 <div class="sec"><div class="sh"><h2>Produits populaires</h2><a href="/boutique">Voir tout</a></div><div class="grid">${pp.map(card).join('')}</div></div>
@@ -116,11 +116,39 @@ document.addEventListener('click',e=>{
 function route(){if(!ready)return;const r=parse();
 app.innerHTML=r.k=='shop'?R.shop(r.c,r.s):r.k=='search'?R.shop(undefined,undefined,r.q):r.k=='p'?R.p(r.id):r.k=='devis'?R.devis(r.id!=null&&r.id!==''?+r.id:undefined):r.k=='done'?R.done(r.code):R[r.k]();
 pageSeo(r);
-$('#nav').classList.remove('open');if(!window._keep)window.scrollTo(0,0);
+$('#nav').classList.remove('open');if(typeof hideSug=='function')hideSug();if(!window._keep)window.scrollTo(0,0);
 const ck=$('#ck');if(ck)ck.onsubmit=submitOrder;
 const dv=$('#dv');if(dv)dv.onsubmit=submitQuote;
 track()}
-$('#sf').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();if(v)go('/recherche?q='+encodeURIComponent(v))};
+$('#sf').onsubmit=e=>{e.preventDefault();hideSug();const v=$('#q').value.trim();if(v)go('/recherche?q='+encodeURIComponent(v))};
+/* ===== Suggestions pendant la saisie ===== */
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const sugBox=document.createElement('div');sugBox.id='sug';sugBox.hidden=true;$('#sf').appendChild(sugBox);
+let sugIdx=-1;
+function hideSug(){sugBox.hidden=true;sugBox.innerHTML='';sugIdx=-1}
+function showSug(){
+ const v=$('#q').value.trim();if(v.length<1){hideSug();return}
+ const words=norm(v).split(/\s+/).filter(Boolean);
+ const L=P.filter(p=>{const t=norm((p.nr||p.n)+' '+(p.refr||p.ref)+' '+(p.brand||''));return words.every(w=>t.includes(w))});
+ const cats=[];C.forEach((c,i)=>{if(words.every(w=>norm(c[0]).includes(w)))cats.push({h:catUrl(i),l:c[0]});c[1].forEach((s,j)=>{if(words.every(w=>norm(s).includes(w)))cats.push({h:catUrl(i,j),l:s,s:c[0]})})});
+ let h='';
+ cats.slice(0,3).forEach(c=>{h+=`<a class="sg-i sg-c" href="${c.h}"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span><b>${esc(c.l)}</b>${c.s?'<small>'+esc(c.s)+'</small>':'<small>Catégorie</small>'}</span></a>`});
+ L.slice(0,6).forEach(p=>{const n=p.nr||p.n;h+=`<a class="sg-i" href="${pUrl(p.id,n)}"><img src="${p.img||'/assets/logo.png'}" alt=""><span><b>${esc(n)}</b><small>Réf. ${esc(p.refr||p.ref)}</small></span></a>`});
+ if(!h)h='<div class="sg-e">Aucun produit trouvé. Essayez une autre référence.</div>';
+ else h+=`<a class="sg-all" href="/recherche?q=${encodeURIComponent(v)}">Voir tous les résultats${L.length?' ('+L.length+')':''}</a>`;
+ sugBox.innerHTML=h;sugBox.hidden=false;sugIdx=-1}
+$('#q').addEventListener('input',showSug);
+$('#q').addEventListener('focus',showSug);
+$('#q').addEventListener('keydown',e=>{
+ if(e.key=='Escape'){hideSug();return}
+ if(sugBox.hidden||(e.key!='ArrowDown'&&e.key!='ArrowUp'))return;
+ const it=[...sugBox.querySelectorAll('a')];if(!it.length)return;e.preventDefault();
+ sugIdx=e.key=='ArrowDown'?(sugIdx+1)%it.length:(sugIdx-1+it.length)%it.length;
+ it.forEach((x,i)=>x.classList.toggle('on',i==sugIdx));
+ it[sugIdx].scrollIntoView({block:'nearest'})});
+$('#q').addEventListener('keydown',e=>{if(e.key=='Enter'&&sugIdx>=0){const x=sugBox.querySelectorAll('a')[sugIdx];if(x){e.preventDefault();const u=new URL(x.href);hideSug();go(u.pathname+u.search)}}});
+document.addEventListener('click',e=>{if(!e.target.closest('#sf'))hideSug()});
+sugBox.addEventListener('click',()=>setTimeout(hideSug,0));
 $('#menu').addEventListener('click',e=>{const k=e.target.closest('#menu>li>a');if(k&&matchMedia('(max-width:820px)').matches&&k.parentElement.classList.contains('hs')){e.preventDefault();const li=k.parentElement,w=li.classList.contains('open');document.querySelectorAll('#menu>li.open').forEach(x=>x.classList.remove('open'));if(!w)li.classList.add('open')}});
 $('#mb').onclick=()=>$('#nav').classList.toggle('open');
 (function legacy(){const h=location.hash;if(!h.startsWith('#/'))return;let u='/';const m=h.match(/^#\/p\/(\d+)/);
