@@ -178,7 +178,5 @@ footer a.loc span{margin:0}
 footer a.loc small{display:block;color:var(--gold);font-size:13px;text-decoration:underline;text-underline-offset:3px}
 
 
-/* Carte dans le pied de page */
-.fmap{margin-top:28px}
-.fmap iframe{display:block;width:100%;height:300px;border:0;border-radius:12px;background:#e8edf5}
-@media(max-width:820px){.fmap iframe{height:240px}}
+/* Carte dans le pied de page (colonne de gauche) */
+iframe.fm{display:block;width:100%;max-width:300px;height:170px;border:0;border-radius:10px;margin-top:14px;background:#e8edf5}
