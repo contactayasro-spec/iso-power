@@ -178,5 +178,9 @@ footer a.loc span{margin:0}
 footer a.loc small{display:block;color:var(--gold);font-size:13px;text-decoration:underline;text-underline-offset:3px}
 
 
-/* Carte dans le pied de page (colonne de gauche) */
-iframe.fm{display:block;width:100%;max-width:300px;height:170px;border:0;border-radius:10px;margin-top:14px;background:#e8edf5}
+/* Carte dans le pied de page (colonne de gauche) : un clic ouvre la fiche ISO POWER sur Google Maps */
+.fm-w{position:relative;width:100%;max-width:300px;height:170px;margin-top:14px;border-radius:10px;overflow:hidden;background:#e8edf5}
+iframe.fm{display:block;width:100%;height:100%;border:0;pointer-events:none}
+footer a.fm-l{position:absolute;inset:0;margin:0;display:flex;align-items:flex-end;justify-content:center;padding:10px;background:transparent}
+footer a.fm-l span{display:inline-block;margin:0;background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+footer a.fm-l:hover span{background:var(--gold);color:#16213a}
