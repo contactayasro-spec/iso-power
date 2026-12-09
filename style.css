@@ -169,3 +169,16 @@ nav{display:none}nav.open{display:block;max-height:calc(100vh - 150px);max-heigh
 @keyframes bm{to{transform:translateX(-50%)}}
 @media(max-width:820px){.bs{margin-top:-20px}.bm{gap:32px}.bm img{height:38px}}
 @media(prefers-reduced-motion:reduce){.bm{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.bm img[aria-hidden]{display:none}}
+
+
+/* Localisation dans le pied de page */
+footer a.loc{display:flex;align-items:flex-start;gap:9px}
+footer a.loc svg{width:20px;height:20px;margin-top:2px;color:var(--gold)}
+footer a.loc span{margin:0}
+footer a.loc small{display:block;color:var(--gold);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+
+
+/* Carte dans le pied de page */
+.fmap{margin-top:28px}
+.fmap iframe{display:block;width:100%;height:300px;border:0;border-radius:12px;background:#e8edf5}
+@media(max-width:820px){.fmap iframe{height:240px}}
