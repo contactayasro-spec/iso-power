@@ -16,7 +16,7 @@ function catIntro(i,j){
 /* Titres et descriptions SEO (même texte côté serveur et côté navigateur) */
 function seoMeta(kind,o){
   o=o||{};
-  if(kind=='home')return{title:'ISO POWER – Matériel électrique et pneumatique industriel en Algérie',desc:'Boutique en ligne ISO POWER à Alger : automates, variateurs, disjoncteurs, câbles, pneumatique. Livraison partout en Algérie, paiement à la livraison.'};
+    if(kind=='home')return{title:'Groupes électrogènes en Algérie – Pièces de rechange | ISO POWER',desc:'ISO POWER à Alger : groupes électrogènes, pièces de rechange, maintenance industrielle, matériel électrique et pneumatique. Livraison partout en Algérie.'};
   if(kind=='shop')return{title:'Catalogue matériel électrique et pneumatique industriel | ISO POWER',desc:'Catalogue ISO POWER : automatisme, départ moteur, distribution d’énergie, câbles, pneumatique, mesure et régulation. Livraison en Algérie, paiement à la livraison.'};
   if(kind=='cat'){
     if(o.s!=null)return{title:C[o.c][1][o.s]+' – '+C[o.c][0]+' | ISO POWER Algérie',desc:clip(catIntro(o.c,o.s),158)};
