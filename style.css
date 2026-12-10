@@ -214,3 +214,6 @@ footer a.fm-l:hover span{background:var(--gold);color:#16213a}
 .hdots button::before{content:"";display:block;width:9px;height:9px;margin:auto;border-radius:50%;background:rgba(255,255,255,.4)}
 .hdots button.on::before{background:var(--gold)}
 @media(prefers-reduced-motion:reduce){.hero .hf .sl{transition:none}}
+
+/* Mobile : logos des marques centrés (affichage fixe) */
+@media(max-width:820px) and (prefers-reduced-motion:reduce){.bm{gap:16px 0;padding:0 12px}.bm img{box-sizing:border-box;width:33.333%;max-width:none;margin:0;padding:0 10px}}
