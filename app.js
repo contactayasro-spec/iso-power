@@ -10,7 +10,7 @@ const img=(p,eager)=>p.img?`<img src="${p.img}" alt="${p.n}"${eager?'':' loading
 const price=p=>p.p!=null?`<div class="pr">${fmt(p.p)}</div>`:`<div class="pr q">Prix sur demande</div>`;
 const card=p=>`<div class="card">${p.t?`<span class="bd ${p.t=='Populaire'?'pop':''}">${p.t}</span>`:''}<a class="ph" href="${pUrl(p.id,p.nr||p.n)}">${img(p)}</a><div class="cb"><small>${C[p.c][0]} · Réf. ${p.ref}</small><h3><a href="${pUrl(p.id,p.nr||p.n)}">${p.n}</a></h3>${price(p)}<button class="btn dk" onclick="add(${p.id})">Ajouter au panier</button></div></div>`;
 const menu=()=>{$('#menu').innerHTML='<li><a href="/boutique">Tout le catalogue</a></li>'+C.map((c,i)=>`<li class="hs"><a href="${catUrl(i)}">${c[0]}</a><div class="dd"><a class="mo" href="${catUrl(i)}">Voir toute la catégorie</a>${c[1].map((s,j)=>`<a href="${catUrl(i,j)}">${s}</a>`).join('')}</div></li>`).join('')};
-const BR=[['schneider-electric','Schneider Electric'],['abb','ABB'],['perkins','Perkins'],['socomec','Socomec'],['deutz','Deutz'],['volvo-penta','Volvo Penta'],['cummins','Cummins'],['aksa','Aksa'],['iveco','Iveco'],['comap','ComAp'],['dse','DSE']];
+const BR=[['schneider-electric','Schneider Electric'],['abb','ABB'],['perkins','Perkins'],['socomec','Socomec'],['deutz','Deutz'],['volvo-penta','Volvo Penta'],['cummins','Cummins'],['aksa','Aksa'],['iveco','Iveco'],['comap','ComAp'],['dse','DSE'],['john-deere','John Deere'],['doosan','Doosan'],['kipor','Kipor'],['mebay','Mebay'],['smartgen','SmartGen'],['genset','GenSet'],['siemens','Siemens'],['omron','Omron']];
 /* Aucun résultat : message de contact visible + 8 produits proches */
 function notFound(q,c){
  const nz=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
