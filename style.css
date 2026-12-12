@@ -217,3 +217,15 @@ footer a.fm-l:hover span{background:var(--gold);color:#16213a}
 
 /* Mobile : logos des marques centrés (affichage fixe) */
 @media(max-width:820px) and (prefers-reduced-motion:reduce){.bm{gap:16px 0;padding:0 12px}.bm img{box-sizing:border-box;width:33.333%;max-width:none;margin:0;padding:0 10px}}
+
+/* ===== Boutons du hero et page Nos services ===== */
+.hb{display:flex;flex-wrap:wrap;gap:10px}
+.hb .btn.ol,.hero .hb .btn.ol{margin:0}
+@media(max-width:820px){.hero .hb{flex-direction:column;gap:12px}.hero .hb .btn+.btn{margin:0}}
+@media(min-width:821px){#menu{flex-wrap:wrap}}
+.svh{margin:14px 0 20px}.svh h1{margin:0 0 6px;font-size:30px;color:var(--navy)}.svh p{margin:0;color:var(--mut)}
+.svg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sv{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:22px}
+.sv h2{margin:0 0 10px;font-size:18px;color:var(--navy)}.sv p{margin:10px 0 8px;color:var(--mut);font-size:14.5px}
+.sv ul{margin:0;padding-left:18px;font-size:14.5px}.sv li{margin:4px 0}.sv li::marker{color:var(--blue)}
+@media(max-width:820px){.svg{grid-template-columns:1fr}}

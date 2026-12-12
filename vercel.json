@@ -28,6 +28,10 @@
       "destination": "/api/page?type=p&slug=:slug"
     },
     {
+      "source": "/nos-services",
+      "destination": "/api/page?type=v"
+    },
+    {
       "source": "/devis",
       "destination": "/api/page?type=d"
     },

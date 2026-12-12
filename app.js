@@ -9,7 +9,7 @@ function add(id,q=1){cart[id]=(cart[id]||0)+q;save();toast('Ajouté au panier : 
 const img=(p,eager)=>p.img?`<img src="${p.img}" alt="${p.n}"${eager?'':' loading="lazy" decoding="async"'}>`:`<img class="pl" src="/assets/logo.png" alt="">`;
 const price=p=>p.p!=null?`<div class="pr">${fmt(p.p)}</div>`:`<div class="pr q">Prix sur demande</div>`;
 const card=p=>`<div class="card">${p.t?`<span class="bd ${p.t=='Populaire'?'pop':''}">${p.t}</span>`:''}<a class="ph" href="${pUrl(p.id,p.nr||p.n)}">${img(p)}</a><div class="cb"><small>${C[p.c][0]} · Réf. ${p.ref}</small><h3><a href="${pUrl(p.id,p.nr||p.n)}">${p.n}</a></h3>${price(p)}<button class="btn dk" onclick="add(${p.id})">Ajouter au panier</button></div></div>`;
-const menu=()=>{$('#menu').innerHTML='<li><a href="/boutique">Tout le catalogue</a></li>'+C.map((c,i)=>`<li class="hs"><a href="${catUrl(i)}">${c[0]}</a><div class="dd"><a class="mo" href="${catUrl(i)}">Voir toute la catégorie</a>${c[1].map((s,j)=>`<a href="${catUrl(i,j)}">${s}</a>`).join('')}</div></li>`).join('')};
+const menu=()=>{$('#menu').innerHTML='<li><a href="/nos-services">Nos services</a></li><li><a href="/boutique">Tout le catalogue</a></li>'+C.map((c,i)=>`<li class="hs"><a href="${catUrl(i)}">${c[0]}</a><div class="dd"><a class="mo" href="${catUrl(i)}">Voir toute la catégorie</a>${c[1].map((s,j)=>`<a href="${catUrl(i,j)}">${s}</a>`).join('')}</div></li>`).join('')};
 const BR=[['schneider-electric','Schneider Electric'],['abb','ABB'],['perkins','Perkins'],['socomec','Socomec'],['deutz','Deutz'],['volvo-penta','Volvo Penta'],['cummins','Cummins'],['aksa','Aksa'],['iveco','Iveco'],['comap','ComAp'],['dse','DSE'],['john-deere','John Deere'],['doosan','Doosan'],['kipor','Kipor'],['mebay','Mebay'],['smartgen','SmartGen'],['genset','GenSet'],['siemens','Siemens'],['omron','Omron']];
 /* Aucun résultat : message de contact visible + 8 produits proches */
 function notFound(q,c){
@@ -24,8 +24,9 @@ function heroGo(n){const f=document.querySelector('.hf');if(!f)return;[f.childre
 function heroTimer(){clearInterval(heroT);heroT=setInterval(()=>{const f=document.querySelector('.hf');if(!f||document.hidden)return;heroGo(([...f.children].findIndex(e=>e.classList.contains('on'))+1)%f.children.length)},5000)}
 heroTimer();
 const R={
+services:servicesBody,
 home(){const nw=P.filter(p=>p.nw),pp=P.filter(p=>p.pop);
-return `<div class="hero"><div class="w hg"><div><small>Industrial Solutions</small><h1>Groupe électrogène en Algérie, pièces de rechange et maintenance industrielle</h1><p>Automatisme, départ moteur, distribution d’énergie, câbles et composants pneumatiques, livrés partout en Algérie.</p><a class="btn" href="/boutique">Explorer le catalogue</a><a class="btn ol" href="/devis">Demander un devis</a></div><div class="hm"><div class="hf"><video class="sl on" autoplay muted loop playsinline poster="/assets/poster-blue.jpg"><source src="/assets/intro-blue.mp4" type="video/mp4"></video><img class="sl" src="/assets/hero-slide-1.jpg" alt="Technicien en maintenance sur un groupe électrogène"><img class="sl fit" src="/assets/hero-slide-2.jpg" alt="Pièces de rechange pour groupes électrogènes"><img class="sl" src="/assets/hero-slide-3.jpg" alt="Banc d’automatisme industriel"><img class="sl" src="/assets/hero-slide-4.jpg" alt="Armoire électrique de distribution"></div><div class="hdots"><button type="button" aria-label="Diapositive 1" class="on" onclick="heroGo(0)"></button><button type="button" aria-label="Diapositive 2" onclick="heroGo(1)"></button><button type="button" aria-label="Diapositive 3" onclick="heroGo(2)"></button><button type="button" aria-label="Diapositive 4" onclick="heroGo(3)"></button><button type="button" aria-label="Diapositive 5" onclick="heroGo(4)"></button></div></div></div></div>
+return `<div class="hero"><div class="w hg"><div><small>Industrial Solutions</small><h1>Groupe électrogène en Algérie, pièces de rechange et maintenance industrielle</h1><p>Automatisme, départ moteur, distribution d’énergie, câbles et composants pneumatiques, livrés partout en Algérie.</p><div class="hb"><a class="btn" href="/nos-services">Nos services</a><a class="btn ol" href="/boutique">Explorer le catalogue</a><a class="btn ol" href="/devis">Demander un devis</a></div></div><div class="hm"><div class="hf"><video class="sl on" autoplay muted loop playsinline poster="/assets/poster-blue.jpg"><source src="/assets/intro-blue.mp4" type="video/mp4"></video><img class="sl" src="/assets/hero-slide-1.jpg" alt="Technicien en maintenance sur un groupe électrogène"><img class="sl fit" src="/assets/hero-slide-2.jpg" alt="Pièces de rechange pour groupes électrogènes"><img class="sl" src="/assets/hero-slide-3.jpg" alt="Banc d’automatisme industriel"><img class="sl" src="/assets/hero-slide-4.jpg" alt="Armoire électrique de distribution"></div><div class="hdots"><button type="button" aria-label="Diapositive 1" class="on" onclick="heroGo(0)"></button><button type="button" aria-label="Diapositive 2" onclick="heroGo(1)"></button><button type="button" aria-label="Diapositive 3" onclick="heroGo(2)"></button><button type="button" aria-label="Diapositive 4" onclick="heroGo(3)"></button><button type="button" aria-label="Diapositive 5" onclick="heroGo(4)"></button></div></div></div></div>
 <div class="bs"><div class="w"><p>Marques que nous distribuons</p></div><div class="bt"><div class="bm">${BR.map(b=>`<img src="/assets/brands/${b[0]}.png" alt="${b[1]}" decoding="async">`).join('')}${BR.map(b=>`<img src="/assets/brands/${b[0]}.png" alt="" aria-hidden="true" decoding="async">`).join('')}</div></div></div>
 <div class="w"><div class="sec"><div class="sh"><h2>Nos catégories</h2><a href="/boutique">Tout le catalogue</a></div><div class="cats">${C.map((c,i)=>`<a class="cc" href="${catUrl(i)}"><h3>${c[0]}</h3><p>${c[1].join(', ')}</p></a>`).join('')}</div></div>
 <div class="sec"><div class="sh"><h2>Nouveautés</h2><a href="/boutique">Voir tout</a></div><div class="grid">${nw.map(card).join('')}</div></div>
@@ -95,6 +96,7 @@ function track(){
 function parse(){
  const seg=location.pathname.split('/').filter(Boolean),qs=new URLSearchParams(location.search),k=seg[0]||'home';
  if(k=='boutique')return{k:'shop'};
+ if(k=='nos-services')return{k:'services'};
  if(k=='categorie'){const c=C.findIndex(x=>slugify(x[0])==seg[1]);if(c<0)return{k:'shop'};const s=seg[2]?C[c][1].findIndex(x=>slugify(x)==seg[2]):-1;return s<0?{k:'shop',c}:{k:'shop',c,s}}
  if(k=='recherche')return{k:'search',q:qs.get('q')||''};
  if(k=='produit')return{k:'p',id:parseInt(seg[1])};
@@ -108,6 +110,7 @@ function pageSeo(r){
  else if(r.k=='shop')m=r.c==null?seoMeta('shop'):seoMeta('cat',{c:r.c,s:r.s});
  else if(r.k=='p'){const p=G(r.id);if(p)m=seoMeta('p',{name:p.nr||p.n,ref:p.refr||p.ref,cat:C[p.c][0],sub:C[p.c][1][p.s],desc:p.descr});else{m=seoMeta('shop');noidx=true}}
  else if(r.k=='devis')m=seoMeta('devis');
+ else if(r.k=='services')m=seoMeta('services');
  else{m=seoMeta('noindex',r.k);noidx=true}
  document.title=m.title;
  const set=(sel,a,v)=>{const e=document.querySelector(sel);if(e)e.setAttribute(a,v)};
