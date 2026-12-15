@@ -260,3 +260,9 @@ footer a.fm-l:hover span{background:var(--gold);color:#16213a}
 .hts{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}.ht{border-top:1px solid #cfd8e5;padding:16px 0 20px}.ht h3{margin:0 0 6px;font-size:17px;color:var(--navy)}.ht p{margin:0;color:var(--mut);font-size:14.5px}.ht a{color:var(--blue);font-weight:600;text-decoration:underline}
 @media(max-width:980px){.gel{grid-template-columns:1fr;gap:34px}.geq{position:static}}
 @media(max-width:620px){.gd>div{grid-template-columns:1fr;gap:2px}.gl a{flex-direction:column;gap:2px}.gl span{text-align:left}.gl a::after{display:none}.hts{grid-template-columns:1fr}.gef summary{font-size:16px}}
+/* ===== Bandeau pièces de rechange (accueil) ===== */
+.pcs{display:grid;grid-template-columns:1.6fr 1fr;background:#fff;border:1px solid #d5ddea;border-radius:4px;overflow:hidden}
+.pcl{padding:34px 36px}.pcl small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}.pcl h2{margin:0 0 12px;font-size:28px;line-height:1.15;letter-spacing:-.02em;color:var(--navy)}.pcl p{margin:0 0 16px;color:var(--mut);font-size:15.5px;max-width:560px}
+.pcm{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;font-size:14px;font-weight:600;color:var(--navy)}.pcm li{padding:0 14px;border-left:1px solid #cfd8e5}.pcm li:first-child{padding-left:0;border-left:0}
+.pcr{background:#eaf0fa;padding:34px 30px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #d5ddea}.pcr h3{margin:0 0 8px;font-size:18px;color:var(--navy)}.pcr p{margin:0 0 18px;color:#44536b;font-size:14.5px}.pcr .btn{align-self:flex-start}
+@media(max-width:820px){.pcs{grid-template-columns:1fr}.pcr{border-left:0;border-top:1px solid #d5ddea}.pcl,.pcr{padding:26px 20px}.pcl h2{font-size:23px}}
