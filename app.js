@@ -61,7 +61,7 @@ async function fetchRows(){
  return all}
 function applyRows(all){
  const out=[];
- all.forEach(r=>{const c=C.findIndex(x=>x[0]==r.category);if(c<0)return;let s=C[c][1].indexOf(r.subcategory);if(s<0)s=0;
+ all.forEach(r=>{r.category=CAT_OLD[r.category]||r.category;const c=C.findIndex(x=>x[0]==r.category);if(c<0)return;let s=C[c][1].indexOf(r.subcategory);if(s<0)s=0;
   out.push({id:r.id,nr:r.name,n:esc(r.name),c,s,p:r.price!=null?+r.price:null,ref:esc(r.ref),refr:r.ref,img:r.image_url?esc(r.image_url):null,nw:r.is_new,pop:r.is_popular,t:r.is_new?'Nouveau':r.is_popular?'Populaire':null,brand:r.brand?esc(r.brand):'',desc:r.description?esc(r.description):'',descr:r.description||''})});
  P.length=0;P.push(...out)}
 const purge=()=>{Object.keys(cart).forEach(i=>{if(!G(i))delete cart[i]});save()};

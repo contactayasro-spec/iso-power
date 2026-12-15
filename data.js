@@ -12,6 +12,8 @@ const C=[
 ["Démarrage, arrêt et circuit carburant",["Démarreurs électriques","Alternateurs de charge batterie","Électrovannes d’arrêt (solénoïdes stop)","Pompes d’amorçage manuelles","Pompes de transfert gasoil","Injecteurs et pompes d’injection"]],
 ["Refroidissement et pièces mécaniques moteur",["Thermostats et joints","Pompes à eau et kits de réparation","Courroies et galets tendeurs","Durites, radiateurs et ventilateurs","Pochettes de joints moteur et silentblocs"]]
 ];
+/* Anciennes catégories fusionnées : les produits déjà enregistrés dans Supabase restent visibles */
+const CAT_OLD={'Pneumatique':'Automatisme et contrôle','Mesure et régulation':'Automatisme et contrôle'};
 /* Produits : n=nom, c=catégorie, s=sous-cat., p=prix en DA (null = sur demande), ref, img (ex: 'assets/p1.jpg'), t=badge */
 const P=[
 {ref:"ISO-1001",n:"Automate programmable compact 24 E/S",c:0,s:0,t:"Nouveau"},
