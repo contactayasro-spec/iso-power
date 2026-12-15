@@ -54,19 +54,23 @@ const GE_FAQ=[
 ];
 function geFaq(){return GE_FAQ}
 function geBody(){
+  const dl=[['Types','Diesel et gaz'],['Versions','Ouverts et insonorisés'],['Puissances','De 5 kVA à plusieurs MVA'],['Équipements','Neufs et reconditionnés'],['Commande','Armoires de commande et de transfert automatique (ATS)'],['Intervention','Partout en Algérie, urgence 24h/24 et 7j/7']];
+  const more=[['/nos-services','Nos services','Vente, installation, maintenance et dépannage'],['/boutique','Catalogue de pièces','Filtration, AVR, modules de commande, capteurs'],['/devis','Demande de devis','Indiquez votre puissance, votre usage et votre wilaya']];
   return '<div class="w"><div class="bc"><a href="/">Accueil</a> / Groupes électrogènes</div>'+
-  '<div class="svh"><h1>Groupes électrogènes en Algérie</h1><p>ISO POWER, basée à SNTP – Hamiz (Alger), vend, installe et entretient des groupes électrogènes pour l’industrie, le commerce, la santé et les particuliers, et fournit les pièces de rechange pour toutes les grandes marques.</p></div>'+
-  '<div class="sec"><div class="cta"><div><h2>Un groupe électrogène adapté à votre besoin</h2><p>Indiquez-nous votre puissance, votre usage et votre wilaya : nous vous proposons la solution et un devis rapidement.</p></div><div class="hb"><a class="btn" href="/devis">Demander un devis</a><a class="btn ol" href="tel:+213549512988">0549 51 29 88</a></div></div></div>'+
-  '<div class="sec"><div class="sh"><h2>Questions fréquentes sur les groupes électrogènes</h2></div><div class="svg">'+GE_FAQ.map(f=>'<section class="sv"><h2>'+f[0]+'</h2><p>'+f[1]+'</p></section>').join('')+'</div></div>'+
-  '<div class="sec"><div class="cta"><div><h2>Besoin d’une pièce ou d’une intervention ?</h2><p>Parcourez le <a href="/boutique" style="color:#fff;text-decoration:underline">catalogue de pièces</a>, consultez <a href="/nos-services" style="color:#fff;text-decoration:underline">nos services</a> ou contactez-nous.</p></div><a class="btn" href="/devis">Demander un devis</a></div></div></div>';
+  '<div class="svh"><small>ISO POWER – Industrial Solutions</small><h1>Groupes électrogènes en Algérie</h1><p>ISO POWER, basée à SNTP – Hamiz (Alger), vend, installe et entretient des groupes électrogènes pour l’industrie, le commerce, la santé et les particuliers, et fournit les pièces de rechange pour toutes les grandes marques.</p></div>'+
+  '<div class="gel"><div class="gem">'+
+  '<h2 class="gh">En bref</h2><dl class="gd">'+dl.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('')+'</dl>'+
+  '<h2 class="gh">Questions fréquentes</h2><div class="gef">'+GE_FAQ.map((f,i)=>'<details'+(i==0?' open':'')+'><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('')+'</div>'+
+  '<h2 class="gh">Pour aller plus loin</h2><ul class="gl">'+more.map(m=>'<li><a href="'+m[0]+'"><b>'+m[1]+'</b><span>'+m[2]+'</span></a></li>').join('')+'</ul>'+
+  '</div><div class="geq"><h2>Un groupe adapté à votre besoin</h2><p>Indiquez-nous votre puissance, votre usage et votre wilaya : nous vous proposons la solution et un devis rapidement.</p><a class="btn" href="/devis">Demander un devis</a><a class="btn ol" href="tel:+213549512988">0549 51 29 88</a></div></div></div>';
 }
 /* Bloc de texte de l'accueil (même contenu côté serveur et navigateur) */
 function homeSeoText(){
-  return '<div class="sec"><div class="sh"><h2>ISO POWER : groupes électrogènes et pièces de rechange en Algérie</h2></div><div class="svg">'+
-  '<section class="sv"><h2>Groupes électrogènes</h2><p>Vente, installation et mise en service de groupes électrogènes diesel et gaz, ouverts ou insonorisés, avec armoires ATS. <a href="/groupes-electrogenes">Voir nos solutions de groupes électrogènes</a>.</p></section>'+
-  '<section class="sv"><h2>Maintenance et dépannage 24h/24</h2><p>Contrats de maintenance préventive, réparation moteur et alternateur, intervention d’urgence sur site dans toute l’Algérie. <a href="/nos-services">Découvrir nos services</a>.</p></section>'+
-  '<section class="sv"><h2>Pièces de rechange multimarques</h2><p>Filtration, régulateurs AVR, modules de commande, démarreurs, capteurs et pièces de refroidissement pour Perkins, Cummins, Volvo Penta, Doosan, Deutz, DSE, ComAp, Stamford et Leroy-Somer. <a href="/boutique">Parcourir le catalogue</a>.</p></section>'+
-  '<section class="sv"><h2>Où nous trouver</h2><p>ISO POWER – SNTP, Hamiz, Alger. Téléphone / WhatsApp : <a href="tel:+213549512988">0549 51 29 88</a>. Livraison partout en Algérie, paiement à la livraison.</p></section>'+
+  return '<div class="sec"><div class="sh"><h2>ISO POWER : groupes électrogènes et pièces de rechange en Algérie</h2></div><div class="hts">'+
+  '<section class="ht"><h3>Groupes électrogènes</h3><p>Vente, installation et mise en service de groupes électrogènes diesel et gaz, ouverts ou insonorisés, avec armoires ATS. <a href="/groupes-electrogenes">Voir nos solutions de groupes électrogènes</a>.</p></section>'+
+  '<section class="ht"><h3>Maintenance et dépannage 24h/24</h3><p>Contrats de maintenance préventive, réparation moteur et alternateur, intervention d’urgence sur site dans toute l’Algérie. <a href="/nos-services">Découvrir nos services</a>.</p></section>'+
+  '<section class="ht"><h3>Pièces de rechange multimarques</h3><p>Filtration, régulateurs AVR, modules de commande, démarreurs, capteurs et pièces de refroidissement pour Perkins, Cummins, Volvo Penta, Doosan, Deutz, DSE, ComAp, Stamford et Leroy-Somer. <a href="/boutique">Parcourir le catalogue</a>.</p></section>'+
+  '<section class="ht"><h3>Où nous trouver</h3><p>ISO POWER – SNTP, Hamiz, Alger. Téléphone / WhatsApp : <a href="tel:+213549512988">0549 51 29 88</a>. Livraison partout en Algérie, paiement à la livraison.</p></section>'+
   '</div></div>';
 }
 /* Titres et descriptions SEO (même texte côté serveur et côté navigateur) */
