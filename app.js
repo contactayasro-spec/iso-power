@@ -9,7 +9,7 @@ function add(id,q=1){cart[id]=(cart[id]||0)+q;save();toast('Ajouté au panier : 
 const img=(p,eager)=>p.img?`<img src="${p.img}" alt="${p.n}"${eager?'':' loading="lazy" decoding="async"'}>`:`<img class="pl" src="/assets/logo.png" alt="">`;
 const price=p=>p.p!=null?`<div class="pr">${fmt(p.p)}</div>`:`<div class="pr q">Prix sur demande</div>`;
 const avail=p=>`<div class="av${p.st?' in':''}">${p.st?'En stock':'Sur commande'}</div>`;
-const avl=p=>`<div class="av2${p.st?' in':''}"><b>Disponibilité :</b> ${p.st?'En stock – Expédition 58 wilayas / Retrait magasin':'Sur commande – approvisionnement rapide, expédition 58 wilayas'}</div>`;
+const avl=p=>`<div class="av2${p.st?' in':''}"><b>Disponibilité :</b> ${p.st?'En stock – Expédition 69 wilayas / Retrait magasin':'Sur commande – approvisionnement rapide, expédition 69 wilayas'}</div>`;
 const tech=p=>{const L=[];const sp=(p.specs||'').split('\n').map(x=>x.trim()).filter(Boolean);if(p.volt&&!sp.some(x=>/^tension/i.test(x)))L.push('Tension : '+esc(p.volt));sp.forEach(x=>L.push(esc(x)));return L.length?`<div class="tc"><b>Caractéristiques techniques</b><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''};
 const WA='213549512988';
 const waUrl=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
