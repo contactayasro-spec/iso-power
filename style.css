@@ -46,12 +46,11 @@ nav{background:var(--blue)}
 .sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px;gap:10px}
 .sh h2{margin:0;font-size:22px;border-left:4px solid var(--gold);padding-left:12px}
 .sh a{color:var(--blue);font-weight:700;font-size:14px}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.cc{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:200px;background:#0f2a52 var(--bg) center/cover no-repeat;border:1px solid var(--line);border-radius:10px;padding:20px 14px;overflow:hidden;transition:.2s}
-.cc::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--blue);mix-blend-mode:color;opacity:.35}
-.cc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(12,30,60,.9) 0%,rgba(15,42,82,.5) 50%,rgba(15,42,82,.12) 100%);transition:.2s}
-.cc:hover{border-color:var(--blue);box-shadow:0 10px 26px rgba(29,74,140,.3)}.cc:hover::after{background:linear-gradient(to top,rgba(12,30,60,.86) 0%,rgba(15,42,82,.36) 50%,rgba(15,42,82,.04) 100%)}
-.cc h3{margin:0 0 6px;font-size:16px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}.cc p{margin:0;color:#dbe4f3;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 28px}
+.cc{display:block;color:inherit}
+.cci{display:block;aspect-ratio:16/9;border-radius:4px;background:#0f2a52 var(--bg) center/cover no-repeat;margin-bottom:12px;transition:filter .2s}.cc:hover .cci{filter:brightness(1.12)}
+.cc h3{margin:0 0 4px;font-size:17px;line-height:1.3;color:var(--navy);letter-spacing:-.01em;padding-bottom:3px;border-bottom:2px solid transparent;display:inline}.cc h3 i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--mut);margin-right:9px;font-variant-numeric:tabular-nums}.cc:hover h3{color:var(--blue);border-bottom-color:var(--gold)}
+.cc p{margin:8px 0 0;color:var(--mut);font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:.2s}
 .card:hover{box-shadow:0 10px 26px rgba(15,42,82,.14);border-color:#c5d1e4}
