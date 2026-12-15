@@ -239,5 +239,5 @@ footer a.fm-l:hover span{background:var(--gold);color:#16213a}
 .btn.wa{background:#1f9d55;color:#fff;border:0}.btn.wa:hover{background:#17803f}
 .sd{display:grid;gap:14px;align-self:start}.fb{padding:12px 16px;display:grid;gap:10px}.fb label{font-size:13px;font-weight:600;color:var(--navy);display:grid;gap:4px}.fb select{padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;font-weight:400}.fb .rz{padding:6px 0;border:0;font-size:13px;color:var(--blue)}
 @media(max-width:820px){.side.fl{display:block}}
-.rs{background:#fff;border-top:3px solid var(--gold);margin-top:34px;padding:26px 0}.rsg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.rsg b{display:block;color:var(--navy);margin-bottom:4px}.rsg span{font-size:14px;color:var(--mut)}
-@media(max-width:820px){.rsg{grid-template-columns:1fr 1fr}}@media(max-width:520px){.rsg{grid-template-columns:1fr}}
+/* filter sidebar: neutralise footer-logo .fl styles and centre the selects */
+.side.fl{display:block;padding:0;border-radius:10px}.side.fl .fb{padding:16px}.side.fl .fb select{width:100%;box-sizing:border-box;margin:0}
