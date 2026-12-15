@@ -28,10 +28,18 @@ const SERVICES=[
 ['Services Multimarques','Maintenance et réparation de groupes électrogènes équipés de moteurs :',['Perkins','Cummins','Volvo Penta','Doosan','Baudouin','Deutz','Iveco','Yanmar'],'et d’alternateurs :',['Leroy Somer','Stamford','Mecc Alte','Marelli Motori']]
 ];
 function servicesBody(){
-  const ul=l=>'<ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
-  return '<div class="w"><div class="bc"><a href="/">Accueil</a> / Nos services</div><div class="svh"><h1>Nos services</h1><p>Vente, installation, maintenance et dépannage de groupes électrogènes et d’équipements industriels.</p></div><div class="sec"><div class="cta"><div><h2>Besoin d’une intervention ou d’une offre ?</h2><p>Décrivez-nous votre besoin, ou appelez notre assistance technique.</p></div><div class="hb"><a class="btn" href="/devis">Demander un devis</a><a class="btn ol" href="tel:+213542073639">0542 07 36 39</a></div></div></div><div class="svg">'+
-    SERVICES.map(s=>'<section class="sv"><h2>'+s[0]+'</h2>'+(s[1]?'<p>'+s[1]+'</p>':'')+ul(s[2])+(s[3]?'<p>'+s[3]+'</p>'+ul(s[4]):'')+'<div class="svc"><a class="btn dk" href="/devis">Demander un devis</a></div></section>').join('')+
-    '</div></div>';
+  const ul=(l,c)=>'<ul class="sl'+(c?' ch':'')+'">'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  const nn=i=>(i<9?'0':'')+(i+1);
+  const nav=SERVICES.map((s,i)=>'<li><a href="#s'+(i+1)+'"><i>'+nn(i)+'</i><span>'+s[0]+'</span></a></li>').join('');
+  const rows=SERVICES.map((s,i)=>{
+    const ur=/Urgence/.test(s[0]),mm=!!s[3];
+    const act=ur?'<a class="sa" href="tel:+213542073639">Appeler le 0542 07 36 39</a><a class="sa" href="/devis">Demander un devis</a>':'<a class="sa" href="/devis">Demander un devis</a>';
+    return '<section class="sr'+(ur?' ur':'')+'" id="s'+(i+1)+'"><div class="sn">'+nn(i)+'</div><div class="sb"><h2>'+s[0]+'</h2>'+(s[1]?'<p>'+s[1]+'</p>':'')+ul(s[2],mm)+(mm?'<p>'+s[3]+'</p>'+ul(s[4],mm):'')+'<div class="svc">'+act+'</div></div></section>';
+  }).join('');
+  return '<div class="w"><div class="bc"><a href="/">Accueil</a> / Nos services</div>'+
+    '<div class="svh"><small>ISO POWER – Industrial Solutions</small><h1>Nos services</h1><p>Vente, installation, maintenance et dépannage de groupes électrogènes et d’équipements industriels.</p></div>'+
+    '<div class="svq"><div><b>Besoin d’une intervention ou d’une offre ?</b><span>Décrivez-nous votre besoin, ou appelez notre assistance technique.</span></div><div class="hb"><a class="btn" href="/devis">Demander un devis</a><a class="btn ol" href="tel:+213542073639">0542 07 36 39</a></div></div>'+
+    '<div class="svl"><nav class="svn" aria-label="Sommaire des services"><h3>Sommaire</h3><ol>'+nav+'</ol></nav><div class="svr">'+rows+'</div></div></div>';
 }
 
 /* ===== Page « Groupes électrogènes » (page pilier SEO, même contenu côté serveur et navigateur) ===== */
