@@ -39,7 +39,7 @@ function servicesBody(){
   return '<div class="w"><div class="bc"><a href="/">Accueil</a> / Nos services</div>'+
     '<div class="svh"><small>ISO POWER – Industrial Solutions</small><h1>Nos services</h1><p>Vente, installation, maintenance et dépannage de groupes électrogènes et d’équipements industriels.</p></div>'+
     '<div class="svq"><div><b>Besoin d’une intervention ou d’une offre ?</b><span>Décrivez-nous votre besoin, ou appelez notre assistance technique.</span></div><div class="hb"><a class="btn" href="/devis">Demander un devis</a><a class="btn ol" href="tel:+213542073639">0542 07 36 39</a></div></div>'+
-    '<div class="svl"><nav class="svn" aria-label="Sommaire des services"><h3>Sommaire</h3><ol>'+nav+'</ol></nav><div class="svr">'+rows+'</div></div></div>';
+    '<div class="svl"><div class="svn" role="navigation" aria-label="Sommaire des services"><h3>Sommaire</h3><ol>'+nav+'</ol></div><div class="svr">'+rows+'</div></div></div>';
 }
 
 /* ===== Page « Groupes électrogènes » (page pilier SEO, même contenu côté serveur et navigateur) ===== */
