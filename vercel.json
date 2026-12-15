@@ -28,6 +28,10 @@
       "destination": "/api/page?type=p&slug=:slug"
     },
     {
+      "source": "/groupes-electrogenes",
+      "destination": "/api/page?type=g"
+    },
+    {
       "source": "/nos-services",
       "destination": "/api/page?type=v"
     },

@@ -33,10 +33,49 @@ function servicesBody(){
     SERVICES.map(s=>'<section class="sv"><h2>'+s[0]+'</h2>'+(s[1]?'<p>'+s[1]+'</p>':'')+ul(s[2])+(s[3]?'<p>'+s[3]+'</p>'+ul(s[4]):'')+'<div class="svc"><a class="btn dk" href="/devis">Demander un devis</a></div></section>').join('')+
     '</div></div>';
 }
+
+/* ===== Page « Groupes électrogènes » (page pilier SEO, même contenu côté serveur et navigateur) ===== */
+const GE_FAQ=[
+['Comment choisir la puissance d’un groupe électrogène ?','Additionnez la puissance de tous les appareils à alimenter, tenez compte des courants de démarrage des moteurs et des compresseurs, puis gardez une marge d’environ 20 à 25 %. Envoyez-nous votre liste d’équipements : nos techniciens dimensionnent le groupe adapté.'],
+['Quelle différence entre un groupe électrogène ouvert et insonorisé ?','Le groupe ouvert est moins cher et convient aux locaux techniques ventilés. Le groupe insonorisé est livré dans un capot (cabine) qui réduit le bruit et protège l’équipement : il est préféré en extérieur, près des habitations, des bureaux ou des établissements de santé.'],
+['Faut-il un système ATS avec un groupe électrogène ?','Oui, si vous voulez un démarrage automatique en cas de coupure du réseau. L’armoire de transfert automatique (ATS) détecte la coupure, démarre le groupe et bascule la charge, puis revient au réseau quand il est rétabli.'],
+['À quelle fréquence faut-il entretenir un groupe électrogène ?','Suivez les préconisations du constructeur : en général une vidange et le remplacement des filtres à intervalles réguliers (souvent toutes les 250 heures environ ou au moins une fois par an), avec des essais périodiques en charge. Nous proposons des contrats de maintenance préventive.'],
+['ISO POWER intervient-il partout en Algérie ?','Oui. Nous livrons les pièces de rechange partout en Algérie et nos équipes se déplacent sur site pour l’installation, la maintenance et le dépannage. Un service d’urgence est disponible 24h/24 et 7j/7.'],
+['Quelles marques de moteurs et d’alternateurs prenez-vous en charge ?','Maintenance et réparation multimarques : moteurs Perkins, Cummins, Volvo Penta, Doosan, Baudouin, Deutz, Iveco, Yanmar et alternateurs Leroy Somer, Stamford, Mecc Alte, Marelli Motori.'],
+['Comment obtenir un devis ?','Utilisez la page « Demande de devis », appelez le 0549 51 29 88 ou écrivez-nous sur WhatsApp avec votre besoin (puissance, usage, wilaya). Nous vous répondons rapidement.']
+];
+function geFaq(){return GE_FAQ}
+function geBody(){
+  const li=l=>'<ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  const sec=(t,p,l)=>'<section class="sv"><h2>'+t+'</h2>'+(p?'<p>'+p+'</p>':'')+(l?li(l):'')+'</section>';
+  return '<div class="w"><div class="bc"><a href="/">Accueil</a> / Groupes électrogènes</div>'+
+  '<div class="svh"><h1>Groupes électrogènes en Algérie</h1><p>ISO POWER, basée à SNTP – Hamiz (Alger), vend, installe et entretient des groupes électrogènes pour l’industrie, le commerce, la santé et les particuliers, et fournit les pièces de rechange pour toutes les grandes marques.</p></div>'+
+  '<div class="sec"><div class="cta"><div><h2>Un groupe électrogène adapté à votre besoin</h2><p>Indiquez-nous votre puissance, votre usage et votre wilaya : nous vous proposons la solution et un devis rapidement.</p></div><div class="hb"><a class="btn" href="/devis">Demander un devis</a><a class="btn ol" href="tel:+213549512988">0549 51 29 88</a></div></div></div>'+
+  '<div class="svg">'+
+  sec('Vente de groupes électrogènes','Nous proposons des groupes électrogènes pour le secours comme pour la production continue :',['Groupes électrogènes diesel et gaz','Groupes ouverts et insonorisés','Puissances de 5 kVA à plusieurs MVA','Armoires de commande et de transfert automatique (ATS)','Équipements neufs et reconditionnés'])+
+  sec('Installation et mise en service','Étude, dimensionnement, installation mécanique et électrique, raccordement ATS, paramétrage des contrôleurs et essais sur site.')+
+  sec('Maintenance préventive et curative','Contrats de maintenance, vidanges, remplacement des filtres, contrôle du refroidissement, des batteries et de l’alternateur, diagnostic et réparation en cas de panne.',['Contrat annuel de maintenance préventive','Interventions prioritaires en cas de panne','Rapports techniques après chaque visite'])+
+  sec('Dépannage d’urgence 24h/24 et 7j/7','Intervention rapide sur site, diagnostic, dépannage et remise en service dans les meilleurs délais.')+
+  sec('Pièces de rechange pour groupes électrogènes','Filtres à huile, gasoil et air, régulateurs de tension (AVR), modules de commande (AMF / MRS), démarreurs, capteurs, pompes, courroies et joints. Livraison partout en Algérie, paiement à la livraison.',['<a href="/categorie/filtration-et-entretien-periodique">Filtration et entretien périodique</a>','<a href="/categorie/regulation-de-tension-et-alternateur">Régulation de tension et alternateur</a>','<a href="/categorie/controle-et-commande-electronique">Contrôle et commande électronique</a>','<a href="/categorie/demarrage-arret-et-circuit-carburant">Démarrage, arrêt et circuit carburant</a>'])+
+  sec('Marques prises en charge','Moteurs :',['Perkins','Cummins','Volvo Penta','Doosan','Baudouin','Deutz','Iveco','Yanmar'])+
+  '</div>'+
+  '<div class="sec"><div class="sh"><h2>Questions fréquentes sur les groupes électrogènes</h2></div><div class="svg">'+GE_FAQ.map(f=>'<section class="sv"><h2>'+f[0]+'</h2><p>'+f[1]+'</p></section>').join('')+'</div></div>'+
+  '<div class="sec"><div class="cta"><div><h2>Besoin d’une pièce ou d’une intervention ?</h2><p>Parcourez le <a href="/boutique" style="color:#fff;text-decoration:underline">catalogue de pièces</a>, consultez <a href="/nos-services" style="color:#fff;text-decoration:underline">nos services</a> ou contactez-nous.</p></div><a class="btn" href="/devis">Demander un devis</a></div></div></div>';
+}
+/* Bloc de texte de l'accueil (même contenu côté serveur et navigateur) */
+function homeSeoText(){
+  return '<div class="sec"><div class="sh"><h2>ISO POWER : groupes électrogènes et pièces de rechange en Algérie</h2></div><div class="svg">'+
+  '<section class="sv"><h2>Groupes électrogènes</h2><p>Vente, installation et mise en service de groupes électrogènes diesel et gaz, ouverts ou insonorisés, avec armoires ATS. <a href="/groupes-electrogenes">Voir nos solutions de groupes électrogènes</a>.</p></section>'+
+  '<section class="sv"><h2>Maintenance et dépannage 24h/24</h2><p>Contrats de maintenance préventive, réparation moteur et alternateur, intervention d’urgence sur site dans toute l’Algérie. <a href="/nos-services">Découvrir nos services</a>.</p></section>'+
+  '<section class="sv"><h2>Pièces de rechange multimarques</h2><p>Filtration, régulateurs AVR, modules de commande, démarreurs, capteurs et pièces de refroidissement pour Perkins, Cummins, Volvo Penta, Doosan, Deutz, DSE, ComAp, Stamford et Leroy-Somer. <a href="/boutique">Parcourir le catalogue</a>.</p></section>'+
+  '<section class="sv"><h2>Où nous trouver</h2><p>ISO POWER – SNTP, Hamiz, Alger. Téléphone / WhatsApp : <a href="tel:+213549512988">0549 51 29 88</a>. Livraison partout en Algérie, paiement à la livraison.</p></section>'+
+  '</div></div>';
+}
 /* Titres et descriptions SEO (même texte côté serveur et côté navigateur) */
 function seoMeta(kind,o){
   o=o||{};
-    if(kind=='home')return{title:'Groupes électrogènes en Algérie – Pièces de rechange | ISO POWER',desc:'ISO POWER à Alger : groupes électrogènes, pièces de rechange, maintenance industrielle, matériel électrique industriel. Livraison partout en Algérie.'};
+  if(kind=='home')return{title:'ISO POWER – Groupes électrogènes en Algérie, pièces de rechange',desc:'ISO POWER (Hamiz, Alger) : vente, installation et maintenance de groupes électrogènes, pièces de rechange multimarques et matériel électrique industriel. Livraison partout en Algérie.'};
+  if(kind=='ge')return{title:'Groupes électrogènes en Algérie – Vente, maintenance, dépannage | ISO POWER',desc:'Groupes électrogènes diesel et gaz, ouverts ou insonorisés, de 5 kVA à plusieurs MVA. Installation, maintenance, dépannage 24h/24 et pièces de rechange en Algérie. Devis rapide ISO POWER.'};
   if(kind=='shop')return{title:'Catalogue pièces de rechange pour groupes électrogènes | ISO POWER',desc:'Catalogue ISO POWER : filtration, commande électronique, régulation AVR, capteurs, démarrage, refroidissement, automatisme et départ moteur. Livraison en Algérie, paiement à la livraison.'};
   if(kind=='cat'){
     if(o.s!=null)return{title:C[o.c][1][o.s]+' – '+C[o.c][0]+' | ISO POWER Algérie',desc:clip(catIntro(o.c,o.s),158)};
