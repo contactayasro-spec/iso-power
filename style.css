@@ -229,3 +229,6 @@ footer a.fm-l:hover span{background:var(--gold);color:#16213a}
 .sv h2{margin:0 0 10px;font-size:18px;color:var(--navy)}.sv p{margin:10px 0 8px;color:var(--mut);font-size:14.5px}
 .sv ul{margin:0;padding-left:18px;font-size:14.5px}.sv li{margin:4px 0}.sv li::marker{color:var(--blue)}
 @media(max-width:820px){.svg{grid-template-columns:1fr}}
+
+.sv{display:flex;flex-direction:column}.svc{margin-top:auto;padding-top:16px;display:flex;justify-content:flex-end}.svc .btn{padding:10px 18px;font-size:14px}
+.svh+.sec{margin-top:0;margin-bottom:20px}

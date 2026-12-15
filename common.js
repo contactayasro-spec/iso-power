@@ -29,9 +29,9 @@ const SERVICES=[
 ];
 function servicesBody(){
   const ul=l=>'<ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
-  return '<div class="w"><div class="bc"><a href="/">Accueil</a> / Nos services</div><div class="svh"><h1>Nos services</h1><p>Vente, installation, maintenance et dépannage de groupes électrogènes et d’équipements industriels.</p></div><div class="svg">'+
-    SERVICES.map(s=>'<section class="sv"><h2>'+s[0]+'</h2>'+(s[1]?'<p>'+s[1]+'</p>':'')+ul(s[2])+(s[3]?'<p>'+s[3]+'</p>'+ul(s[4]):'')+'</section>').join('')+
-    '</div><div class="sec"><div class="cta"><div><h2>Besoin d’une intervention ou d’une offre ?</h2><p>Décrivez-nous votre besoin, ou appelez notre assistance technique.</p></div><div class="hb"><a class="btn" href="/devis">Demander un devis</a><a class="btn ol" href="tel:+213542073639">0542 07 36 39</a></div></div></div></div>';
+  return '<div class="w"><div class="bc"><a href="/">Accueil</a> / Nos services</div><div class="svh"><h1>Nos services</h1><p>Vente, installation, maintenance et dépannage de groupes électrogènes et d’équipements industriels.</p></div><div class="sec"><div class="cta"><div><h2>Besoin d’une intervention ou d’une offre ?</h2><p>Décrivez-nous votre besoin, ou appelez notre assistance technique.</p></div><div class="hb"><a class="btn" href="/devis">Demander un devis</a><a class="btn ol" href="tel:+213542073639">0542 07 36 39</a></div></div></div><div class="svg">'+
+    SERVICES.map(s=>'<section class="sv"><h2>'+s[0]+'</h2>'+(s[1]?'<p>'+s[1]+'</p>':'')+ul(s[2])+(s[3]?'<p>'+s[3]+'</p>'+ul(s[4]):'')+'<div class="svc"><a class="btn dk" href="/devis">Demander un devis</a></div></section>').join('')+
+    '</div></div>';
 }
 /* Titres et descriptions SEO (même texte côté serveur et côté navigateur) */
 function seoMeta(kind,o){
