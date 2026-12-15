@@ -278,6 +278,15 @@ grant select, delete on public.visits to authenticated;
 grant select on public.admins to authenticated;
 grant execute on function public.is_admin() to anon, authenticated;
 
+-- 8b) FICHES PRODUIT DÉTAILLÉES ------------------------------------------
+alter table public.products add column if not exists oem text;           -- références OEM / équivalences
+alter table public.products add column if not exists compat text;        -- compatibilité moteurs
+alter table public.products add column if not exists specs text;         -- caractéristiques techniques, une par ligne
+alter table public.products add column if not exists voltage text;       -- ex. 12V DC, 24V DC
+alter table public.products add column if not exists engine_brand text;  -- ex. Perkins, Cummins
+alter table public.products add column if not exists genset_brand text;  -- ex. SDMO, FG Wilson
+alter table public.products add column if not exists in_stock boolean not null default false;
+
 -- 9) PRODUITS DE DÉPART (ceux de data.js) -------------------------------
 insert into public.products (ref, name, category, subcategory, price, is_new, is_popular) values
 ('ISO-1001', 'Automate programmable compact 24 E/S', 'Automatisme et contrôle', 'Automates programmables', null, true, false),

@@ -40,3 +40,8 @@ Après la mise en ligne :
 2. Créez la fiche Google Business Profile (adresse SNTP - Hamiz, téléphone, horaires, photos).
 3. Remplissez la description de chaque produit dans /admin (marque, usage, caractéristiques).
 Fichiers : `shell.html` (modèle de page), `common.js` (titres/descriptions SEO partagés), `api/page.js`, `vercel.json` (adresses).
+
+## Fiches produit détaillées et filtres
+- Exécutez `migration-fiches.sql` (SQL Editor) pour ajouter : références OEM, compatibilité moteurs, caractéristiques, tension, marque de moteur, marque de groupe, disponibilité.
+- Ces champs se remplissent dans /admin > Produits. Ils alimentent la fiche produit, la recherche (OEM, marque) et les filtres de la boutique.
+- `produits-fiches-modele.csv` : 12 références modèles (masquées) à vérifier, puis à importer (Table Editor > products > Import CSV) et à rendre visibles.
