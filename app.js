@@ -44,7 +44,7 @@ return `<div class="hero"><div class="w hg"><div><small>ISO POWER – Industrial
 <div class="sec"><div class="sh"><h2>Produits populaires</h2><a href="/boutique">Voir tout</a></div><div class="grid">${pp.map(card).join('')}</div></div>
 <div class="sec cta2w"><div class="cta"><div><h2>Une référence à sourcer ou une offre volume ?</h2><p>Envoyez-nous votre liste, nous vous répondons rapidement.</p></div><a class="btn" href="/devis">Demander un devis</a></div></div>
 ${homeSeoText()}
-<div class="sec"><div class="ab"><div><div class="sh"><h2>À propos d’ISO POWER</h2></div><p>Forte de son expertise dans l'énergie, ISO POWER est le partenaire de référence pour la vente, l'installation et la maintenance de groupes électrogènes et d'équipements industriels.</p><p>Nous accompagnons les industries, les établissements de santé, les centres de données et les commerces pour garantir une continuité de service absolue.</p><a class="btn dk" href="/devis">Nous contacter</a></div><video controls playsinline preload="metadata" poster="/assets/poster-white.jpg"><source src="/assets/intro-white.mp4" type="video/mp4"></video></div></div></div>`},
+<div class="sec"><div class="ab"><div><div class="sh"><h2>À propos d’ISO POWER</h2></div><p>Forte de son expertise dans l'énergie, ISO POWER est le partenaire de référence pour la vente, l'installation et la maintenance de groupes électrogènes et d'équipements industriels.</p><p>Nous accompagnons les industries, les établissements de santé, les centres de données et les commerces pour garantir une continuité de service absolue.</p><a class="btn dk" href="/devis">Nous contacter</a></div><video controls muted loop playsinline preload="auto" poster="/assets/poster-white.jpg"><source src="/assets/intro-white.mp4" type="video/mp4"></video></div></div></div>`},
 shop(a,b,q){let c=a!==undefined&&a!==''?+a:null,s=b!==undefined?+b:null,L=P.filter(p=>(c==null||p.c==c)&&(s==null||p.s==s)&&(!q||(p.n+' '+p.ref+' '+(p.oem||'')+' '+(p.brand||'')+' '+(p.compat||'')+' '+(p.eb||'')+' '+(p.gb||'')).toLowerCase().includes(q.toLowerCase()))&&fmatch(p));
 const sort=$('#so')?$('#so').value:'';if(sort=='az')L=[...L].sort((x,y)=>x.n.localeCompare(y.n));
 const title=q?`Résultats pour « ${q} »`:c==null?'Tout le catalogue':s==null?C[c][0]:C[c][1][s];
@@ -150,12 +150,18 @@ pageSeo(r);
 $('#nav').classList.remove('open');if(typeof hideSug=='function')hideSug();if(!window._keep)window.scrollTo(0,0);
 const ck=$('#ck');if(ck)ck.onsubmit=submitOrder;
 const dv=$('#dv');if(dv)dv.onsubmit=submitQuote;
+autoVideo();
 track()}
 $('#sf').onsubmit=e=>{e.preventDefault();hideSug();const v=$('#q').value.trim();if(v)go('/recherche?q='+encodeURIComponent(v))};
 /* ===== Suggestions pendant la saisie ===== */
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const sugBox=document.createElement('div');sugBox.id='sug';sugBox.hidden=true;$('#sf').appendChild(sugBox);
 let sugIdx=-1;
+function autoVideo(){const vs=document.querySelectorAll('.ab video');if(!vs.length)return;
+ const go=v=>{v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+ if(!('IntersectionObserver' in window)){vs.forEach(go);return}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)go(e.target);else e.target.pause()}),{threshold:.35});
+ vs.forEach(v=>io.observe(v))}
 function hideSug(){sugBox.hidden=true;sugBox.innerHTML='';sugIdx=-1}
 function showSug(){
  const v=$('#q').value.trim();if(v.length<1){hideSug();return}
