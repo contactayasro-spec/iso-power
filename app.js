@@ -207,3 +207,6 @@ menu();save();
   else if(j!==old&&!/^\/(commande|devis|merci)/.test(location.pathname)){window._keep=true;route();window._keep=false}
  }).catch(e=>{console.error('Catalogue Supabase indisponible, catalogue local utilisé',e);go()});
 })();
+
+/* Menu mobile : un appui en dehors le ferme */
+document.querySelector('header').addEventListener('click',e=>{if(!e.target.closest('#nav,#mb'))document.querySelector('#nav').classList.remove('open')});
