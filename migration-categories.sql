@@ -11,3 +11,13 @@ update public.products
 select ref, name, category, subcategory
   from public.products
  where category in ('Connectique et outillage', 'Électricité bâtiment', 'Câbles');
+
+-- 3) Réorganisation : Départ moteur, Commande et régulation, démarrage / carburant
+update public.products set category = 'Distribution d’énergie', subcategory = 'Départ moteur', updated_at = now()
+ where category = 'Départ moteur';
+update public.products set category = 'Commande et régulation', updated_at = now()
+ where category in ('Contrôle et commande électronique', 'Régulation de tension et alternateur');
+update public.products set category = 'Refroidissement et pièces mécaniques moteur',
+   subcategory = case when subcategory in ('Démarreurs électriques', 'Alternateurs de charge batterie') then subcategory else 'Circuit de gasoil' end,
+   updated_at = now()
+ where category = 'Démarrage, arrêt et circuit carburant';

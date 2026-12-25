@@ -31,7 +31,7 @@ Les fichiers CSV s'ouvrent directement dans Excel.
 - Supabase gratuit : un projet inactif 7 jours est mis en pause. Une visite régulière ou le plan Pro l'évite.
 
 ## Référencement Google (SEO)
-Chaque produit et chaque catégorie a sa vraie adresse : `/produit/12-nom-du-produit`, `/categorie/depart-moteur/contacteurs`.
+Chaque produit et chaque catégorie a sa vraie adresse : `/produit/12-nom-du-produit`, `/categorie/distribution-denergie/depart-moteur`.
 Ces pages sont générées par `api/page.js` (fonction Vercel) avec titre, description, données structurées (Product, BreadcrumbList, Store), `sitemap.xml` et `robots.txt` automatiques.
 Un produit ajouté, masqué ou supprimé dans /admin est pris en compte dans les pages et le sitemap en moins de 5 minutes.
 

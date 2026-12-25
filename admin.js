@@ -175,7 +175,7 @@ function drawQuotes(){
 const IMG_PATH=u=>{const m=(u||'').match(/\/product-images\/(.+)$/);return m?decodeURIComponent(m[1]):null};
 async function vProducts(){
   view.innerHTML='<div class="empty">Chargement…</div>';
-  try{S.products=await all((a,b)=>sb.from('products').select('*').order('id',{ascending:false}).range(a,b))}catch(e){return fail(e,'Chargement des produits impossible')}
+  try{S.products=await all((a,b)=>sb.from('products').select('*').order('id',{ascending:false}).range(a,b));S.products.forEach(fixCat)}catch(e){return fail(e,'Chargement des produits impossible')}
   view.innerHTML=`<div class="bar"><h1>Produits</h1><button class="btn pri" id="add">+ Ajouter un produit</button><button class="btn" id="dl">Télécharger (CSV)</button></div>
   <div class="bar"><input type="search" id="q" placeholder="Nom, référence, marque…" value="${esc(S.ps)}" aria-label="Rechercher"><select id="fc" aria-label="Catégorie"><option value="">Toutes les catégories</option>${C.map(c=>`<option ${S.pc==c[0]?'selected':''}>${esc(c[0])}</option>`).join('')}</select><select id="fv" aria-label="Visibilité"><option value="">Visibles et masqués</option><option value="1" ${S.pv=='1'?'selected':''}>Visibles</option><option value="0" ${S.pv=='0'?'selected':''}>Masqués</option></select></div>
   <div id="bk"></div><div class="tw" id="tb"></div><div class="pager" id="pg"></div>`;

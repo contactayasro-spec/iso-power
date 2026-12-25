@@ -118,5 +118,57 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/categorie/depart-moteur",
+      "destination": "/categorie/distribution-denergie/depart-moteur",
+      "permanent": true
+    },
+    {
+      "source": "/categorie/depart-moteur/:sub",
+      "destination": "/categorie/distribution-denergie/depart-moteur",
+      "permanent": true
+    },
+    {
+      "source": "/categorie/controle-et-commande-electronique",
+      "destination": "/categorie/commande-et-regulation",
+      "permanent": true
+    },
+    {
+      "source": "/categorie/controle-et-commande-electronique/:sub",
+      "destination": "/categorie/commande-et-regulation/:sub",
+      "permanent": true
+    },
+    {
+      "source": "/categorie/regulation-de-tension-et-alternateur",
+      "destination": "/categorie/commande-et-regulation",
+      "permanent": true
+    },
+    {
+      "source": "/categorie/regulation-de-tension-et-alternateur/:sub",
+      "destination": "/categorie/commande-et-regulation/:sub",
+      "permanent": true
+    },
+    {
+      "source": "/categorie/demarrage-arret-et-circuit-carburant/demarreurs-electriques",
+      "destination": "/categorie/refroidissement-et-pieces-mecaniques-moteur/demarreurs-electriques",
+      "permanent": true
+    },
+    {
+      "source": "/categorie/demarrage-arret-et-circuit-carburant/alternateurs-de-charge-batterie",
+      "destination": "/categorie/refroidissement-et-pieces-mecaniques-moteur/alternateurs-de-charge-batterie",
+      "permanent": true
+    },
+    {
+      "source": "/categorie/demarrage-arret-et-circuit-carburant/:sub",
+      "destination": "/categorie/refroidissement-et-pieces-mecaniques-moteur/circuit-de-gasoil",
+      "permanent": true
+    },
+    {
+      "source": "/categorie/demarrage-arret-et-circuit-carburant",
+      "destination": "/categorie/refroidissement-et-pieces-mecaniques-moteur",
+      "permanent": true
+    }
   ]
 }

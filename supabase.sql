@@ -291,8 +291,8 @@ alter table public.products add column if not exists in_stock boolean not null d
 insert into public.products (ref, name, category, subcategory, price, is_new, is_popular) values
 ('ISO-1001', 'Automate programmable compact 24 E/S', 'Automatisme et contrôle', 'Automates programmables', null, true, false),
 ('ISO-1005', 'Alimentation 24 V DC 10 A', 'Automatisme et contrôle', 'Alimentations', null, true, false),
-('ISO-1006', 'Contacteur tripolaire 9 A, bobine 230 V AC', 'Départ moteur', 'Contacteurs', null, false, true),
-('ISO-1007', 'Variateur de vitesse triphasé 0,75 kW', 'Départ moteur', 'Variateurs de vitesse', null, false, true),
+('ISO-1006', 'Contacteur tripolaire 9 A, bobine 230 V AC', 'Distribution d’énergie', 'Départ moteur', null, false, true),
+('ISO-1007', 'Variateur de vitesse triphasé 0,75 kW', 'Distribution d’énergie', 'Départ moteur', null, false, true),
 ('ISO-1010', 'Disjoncteur modulaire 3P 32 A courbe C', 'Distribution d’énergie', 'Disjoncteurs', null, false, true),
 ('ISO-1012', 'Coffret métallique 600 × 400 × 200 mm', 'Distribution d’énergie', 'Coffrets et armoires', null, true, false),
 ('ISO-1022', 'Vérin pneumatique ISO cylindrique', 'Automatisme et contrôle', 'Vérins', null, false, true),

@@ -78,7 +78,7 @@ function seoMeta(kind,o){
   o=o||{};
   if(kind=='home')return{title:'ISO POWER – Groupes électrogènes en Algérie, pièces de rechange',desc:'ISO POWER (Hamiz, Alger) : vente, installation et maintenance de groupes électrogènes, pièces de rechange multimarques et matériel électrique industriel. Livraison partout en Algérie.'};
   if(kind=='ge')return{title:'Groupes électrogènes en Algérie – Vente, maintenance, dépannage | ISO POWER',desc:'Groupes électrogènes diesel et gaz, ouverts ou insonorisés, de 5 kVA à plusieurs MVA. Installation, maintenance, dépannage 24h/24 et pièces de rechange en Algérie. Devis rapide ISO POWER.'};
-  if(kind=='shop')return{title:'Catalogue pièces de rechange pour groupes électrogènes | ISO POWER',desc:'Catalogue ISO POWER : filtration, commande électronique, régulation AVR, capteurs, démarrage, refroidissement, automatisme et départ moteur. Livraison en Algérie, paiement à la livraison.'};
+  if(kind=='shop')return{title:'Catalogue pièces de rechange pour groupes électrogènes | ISO POWER',desc:'Catalogue ISO POWER : filtration, commande et régulation, capteurs, démarrage, refroidissement, automatisme et départ moteur. Livraison en Algérie, paiement à la livraison.'};
   if(kind=='cat'){
     if(o.s!=null)return{title:C[o.c][1][o.s]+' – '+C[o.c][0]+' | ISO POWER Algérie',desc:clip(catIntro(o.c,o.s),158)};
     return{title:C[o.c][0]+' en Algérie – prix et devis | ISO POWER',desc:clip(catIntro(o.c),158)};
