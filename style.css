@@ -290,3 +290,9 @@ body:has(nav.open){overflow:hidden}
 .cc h3,.cc:hover h3{color:#fff;align-self:auto;font-size:18px}
 .cc h3 i{color:var(--gold)}
 .cc p{color:#dbe5f5;align-self:auto;flex:none}
+/* Cartes catégories plus compactes */
+.cats{gap:12px}
+.cc{aspect-ratio:auto;height:190px;padding:12px 14px}
+.cc h3{font-size:16px}
+.cc p{font-size:12.5px;-webkit-line-clamp:1;margin-top:2px}
+@media(max-width:520px){.cc{height:140px}}
