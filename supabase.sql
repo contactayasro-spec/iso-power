@@ -296,5 +296,5 @@ insert into public.products (ref, name, category, subcategory, price, is_new, is
 ('ISO-1010', 'Disjoncteur modulaire 3P 32 A courbe C', 'Distribution d’énergie', 'Disjoncteurs', null, false, true),
 ('ISO-1012', 'Coffret métallique 600 × 400 × 200 mm', 'Distribution d’énergie', 'Coffrets et armoires', null, true, false),
 ('ISO-1022', 'Vérin pneumatique ISO cylindrique', 'Automatisme et contrôle', 'Vérins', null, false, true),
-('ISO-1025', 'Filtre régulateur lubrificateur', 'Automatisme et contrôle', 'Traitement d’air', null, true, false)
+('ISO-1025', 'Filtre régulateur lubrificateur', 'Automatisme et contrôle', 'Pression', null, true, false)
 on conflict (ref) do nothing;

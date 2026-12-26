@@ -21,3 +21,7 @@ update public.products set category = 'Refroidissement et pièces mécaniques mo
    subcategory = case when subcategory in ('Démarreurs électriques', 'Alternateurs de charge batterie') then subcategory else 'Circuit de gasoil' end,
    updated_at = now()
  where category = 'Démarrage, arrêt et circuit carburant';
+
+-- 4) Sous-catégories supprimées : Raccords et tubes, Traitement d’air
+update public.products set subcategory = 'Pression', updated_at = now()
+ where category = 'Automatisme et contrôle' and subcategory in ('Raccords et tubes', 'Traitement d’air');

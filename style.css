@@ -281,3 +281,12 @@ nav.open{position:absolute;top:100%;left:0;right:0;z-index:2;box-shadow:0 14px 3
 header:has(nav.open)::after{content:"";position:absolute;top:100%;left:0;right:0;height:100vh;height:100dvh;background:rgba(10,24,50,.6);z-index:1;cursor:pointer}
 body:has(nav.open){overflow:hidden}
 }
+/* Cartes catégories : photo sur toute la carte, texte à l'intérieur */
+.cats{gap:16px}
+.cc{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;aspect-ratio:4/3;padding:18px;border:0;border-radius:8px;overflow:hidden;background:#0f2a52;color:#fff;isolation:isolate}
+.cc .cci{position:absolute;inset:0;z-index:-2;aspect-ratio:auto;border-radius:0;transition:transform .3s,filter .3s}
+.cc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(8,22,48,.96) 0,rgba(8,22,48,.86) 34%,rgba(8,22,48,0) 68%)}
+.cc:hover .cci{transform:scale(1.04);filter:none}
+.cc h3,.cc:hover h3{color:#fff;align-self:auto;font-size:18px}
+.cc h3 i{color:var(--gold)}
+.cc p{color:#dbe5f5;align-self:auto;flex:none}
